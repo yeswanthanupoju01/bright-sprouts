@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="BrightSprouts is a cheerful, offline-friendly kids learning app with ABCs, counting, colors, shapes, animals, a mini quiz, and a doodle pad." />
+  <meta name="theme-color" content="#38d9a9" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="BrightSprouts" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <title>BrightSprouts — Kids Learning Playground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Soft decorative background shapes -->
+  <div class="bg-decor" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+    <span class="cloud cloud-1">☁️</span>
+    <span class="cloud cloud-2">☁️</span>
+  </div>
+
+  <!-- Confetti Layer -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="home-btn" class="pill-btn home-btn hidden" aria-label="Go back home">
+        <span class="btn-icon">🏠</span>
+        <span>Home</span>
+      </button>
+      <div class="brand" id="brand-logo" role="button" tabindex="0" aria-label="BrightSprouts Home">
+        <span class="brand-badge">🌱</span>
+        <span class="brand-name">BrightSprouts</span>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <button id="install-btn" class="pill-btn install-btn hidden" type="button" aria-label="Install app">
+        <span>📲</span>
+        <span class="install-label">Install</span>
+      </button>
+      <div class="star-pill" aria-label="Stars earned">
+        <span class="star-icon">⭐</span>
+        <span id="star-count">0</span>
+      </div>
+      <button id="sound-toggle" class="icon-btn" aria-label="Toggle sound" title="Toggle sound">
+        🔊
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HOME VIEW -->
+    <section id="view-home" class="view active" aria-label="Learning Activities">
+      <div class="hero">
+        <div class="hero-mascot" aria-hidden="true">🦊</div>
+        <h1>Let's Learn &amp; Play!</h1>
+        <p>Tap a tile to explore letters, numbers, colors, shapes, animals, and games.</p>
+      </div>
+
+      <div class="topic-grid">
+        <button class="topic-card card-abc" data-target="abc">
+          <span class="topic-badge">A–Z</span>
+          <span class="topic-emoji">🔤</span>
+          <span class="topic-title">ABCs</span>
+          <span class="topic-sub">Letters &amp; words</span>
+        </button>
+
+        <button class="topic-card card-numbers" data-target="numbers">
+          <span class="topic-badge">1–20</span>
+          <span class="topic-emoji">🔢</span>
+          <span class="topic-title">Numbers</span>
+          <span class="topic-sub">Tap to count!</span>
+        </button>
+
+        <button class="topic-card card-colors" data-target="colors">
+          <span class="topic-badge">10</span>
+          <span class="topic-emoji">🎨</span>
+          <span class="topic-title">Colors</span>
+          <span class="topic-sub">See &amp; name colors</span>
+        </button>
+
+        <button class="topic-card card-shapes" data-target="shapes">
+          <span class="topic-badge">8</span>
+          <span class="topic-emoji">🔷</span>
+          <span class="topic-title">Shapes</span>
+          <span class="topic-sub">Circles, stars &amp; more</span>
+        </button>
+
+        <button class="topic-card card-animals" data-target="animals">
+          <span class="topic-badge">12</span>
+          <span class="topic-emoji">🦁</span>
+          <span class="topic-title">Animals</span>
+          <span class="topic-sub">Friends &amp; fun facts</span>
+        </button>
+
+        <button class="topic-card card-quiz" data-target="quiz">
+          <span class="topic-badge">⭐ Game</span>
+          <span class="topic-emoji">🎯</span>
+          <span class="topic-title">Quiz Time</span>
+          <span class="topic-sub">Win golden stars!</span>
+        </button>
+
+        <button class="topic-card card-draw wide-card" data-target="draw">
+          <span class="topic-badge">Creative</span>
+          <div class="wide-card-inner">
+            <span class="topic-emoji">🖍️</span>
+            <div class="wide-card-text">
+              <span class="topic-title">Doodle Pad</span>
+              <span class="topic-sub">Draw, color &amp; stamp fun stickers!</span>
+            </div>
+          </div>
+        </button>
+      </div>
+
+      <footer class="home-footer">
+        <div class="stickers-row" id="sticker-shelf" aria-label="Earned sticker badges"></div>
+        <div class="footer-links">
+          <button id="reset-progress-btn" class="text-link-btn" type="button">Reset stars</button>
+          <span class="footer-dot" aria-hidden="true">•</span>
+          <a href="privacy.html" class="text-link-btn">Privacy Policy</a>
+        </div>
+      </footer>
+    </section>
+
+    <!-- FLASHCARD EXPLORER VIEW (ABC, Colors, Shapes, Animals) -->
+    <section id="view-explore" class="view" aria-live="polite">
+      <div class="section-header">
+        <h2 id="explore-title">Explore</h2>
+        <span class="progress-pill" id="explore-progress">1 / 26</span>
+      </div>
+
+      <div class="flashcard-stage">
+        <button id="prev-card-btn" class="circle-nav-btn" aria-label="Previous card">‹</button>
+
+        <div id="flashcard" class="flashcard" role="button" tabindex="0" aria-label="Tap to hear">
+          <div class="card-visual" id="card-visual"></div>
+          <div class="card-main-text" id="card-main-text"></div>
+          <div class="card-sub-text" id="card-sub-text"></div>
+          <div class="card-hint" id="card-hint"></div>
+          <button id="speak-card-btn" class="speak-chip" type="button" aria-label="Listen">
+            <span>🔊</span> Listen
+          </button>
+        </div>
+
+        <button id="next-card-btn" class="circle-nav-btn" aria-label="Next card">›</button>
+      </div>
+
+      <!-- Quick picker strip -->
+      <div class="picker-strip" id="picker-strip" aria-label="Jump to item"></div>
+
+      <div class="stage-actions">
+        <button id="shuffle-btn" class="pill-btn secondary-btn" type="button">
+          <span>🔀</span> Mix Up
+        </button>
+      </div>
+    </section>
+
+    <!-- NUMBERS COUNTING VIEW -->
+    <section id="view-numbers" class="view" aria-live="polite">
+      <div class="section-header">
+        <h2>Tap to Count!</h2>
+        <span class="progress-pill" id="num-progress">1 / 20</span>
+      </div>
+
+      <div class="flashcard-stage">
+        <button id="num-prev-btn" class="circle-nav-btn" aria-label="Previous number">‹</button>
+
+        <div class="flashcard number-card">
+          <div class="num-header">
+            <span class="num-big" id="num-big">1</span>
+            <div class="num-word-wrap">
+              <span class="num-word" id="num-word">One</span>
+              <span class="num-counted" id="num-counted">Tap each item to count!</span>
+            </div>
+            <button id="num-speak-btn" class="speak-chip" type="button" aria-label="Say number">
+              <span>🔊</span> Hear
+            </button>
+          </div>
+          <div class="count-grid" id="count-grid" aria-label="Objects to count"></div>
+        </div>
+
+        <button id="num-next-btn" class="circle-nav-btn" aria-label="Next number">›</button>
+      </div>
+
+      <div class="picker-strip" id="num-picker-strip" aria-label="Pick a number"></div>
+    </section>
+
+    <!-- QUIZ GAME VIEW -->
+    <section id="view-quiz" class="view" aria-live="polite">
+      <div class="section-header">
+        <h2>Quiz Time!</h2>
+        <div class="quiz-stats">
+          <span class="progress-pill" id="quiz-round-pill">Round 1 / 5</span>
+          <span class="progress-pill score-pill" id="quiz-score-pill">Score: 0</span>
+        </div>
+      </div>
+
+      <!-- Quiz Active Card -->
+      <div id="quiz-panel" class="quiz-panel">
+        <div class="quiz-prompt-row">
+          <p class="quiz-question" id="quiz-question">Find the letter A!</p>
+          <button id="quiz-speak-btn" class="speak-chip" type="button" aria-label="Repeat question">
+            <span>🔊</span> Repeat
+          </button>
+        </div>
+        <div class="quiz-clue" id="quiz-clue"></div>
+        <div class="quiz-options" id="quiz-options"></div>
+        <div class="quiz-feedback" id="quiz-feedback" aria-live="polite"></div>
+      </div>
+
+      <!-- Quiz Finished Celebration -->
+      <div id="quiz-complete" class="quiz-complete hidden">
+        <div class="trophy-emoji" aria-hidden="true">🏆</div>
+        <h3 id="quiz-complete-title">Amazing Job!</h3>
+        <p id="quiz-complete-msg">You got 5 out of 5 right and earned 5 stars!</p>
+        <div class="complete-stars" id="complete-stars">⭐⭐⭐⭐⭐</div>
+        <div class="complete-actions">
+          <button id="quiz-again-btn" class="pill-btn primary-btn" type="button">
+            <span>🎮</span> Play Again
+          </button>
+          <button id="quiz-home-btn" class="pill-btn secondary-btn" type="button">
+            <span>🏠</span> Home
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOODLE PAD VIEW -->
+    <section id="view-draw" class="view">
+      <div class="section-header">
+        <h2>Doodle Pad</h2>
+        <div class="draw-header-actions">
+          <button id="draw-clear-btn" class="pill-btn secondary-btn" type="button">🧹 Clear</button>
+          <button id="draw-save-btn" class="pill-btn primary-btn" type="button">💾 Save</button>
+        </div>
+      </div>
+
+      <div class="draw-layout">
+        <div class="draw-tools" aria-label="Drawing tools">
+          <div class="tool-group">
+            <span class="tool-label">Colors</span>
+            <div class="color-swatches" id="color-swatches"></div>
+          </div>
+
+          <div class="tool-group">
+            <span class="tool-label">Brush</span>
+            <div class="brush-sizes">
+              <button class="brush-btn" data-size="6" aria-label="Small brush">
+                <span class="dot dot-sm"></span>
+              </button>
+              <button class="brush-btn active" data-size="14" aria-label="Medium brush">
+                <span class="dot dot-md"></span>
+              </button>
+              <button class="brush-btn" data-size="26" aria-label="Big brush">
+                <span class="dot dot-lg"></span>
+              </button>
+              <button class="brush-btn eraser-btn" data-tool="eraser" aria-label="Eraser" title="Eraser">
+                🧽
+              </button>
+            </div>
+          </div>
+
+          <div class="tool-group">
+            <span class="tool-label">Stickers</span>
+            <div class="stamp-palette" id="stamp-palette"></div>
+          </div>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="draw-canvas" width="900" height="560"></canvas>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

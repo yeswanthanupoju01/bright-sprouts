@@ -1,0 +1,55 @@
+{
+  "name": "BrightSprouts — Kids Learning Playground",
+  "short_name": "BrightSprouts",
+  "description": "A cheerful, offline-friendly learning app for kids with ABCs, counting, colors, shapes, animals, a mini quiz, and a doodle pad.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fff8ee",
+  "theme_color": "#38d9a9",
+  "lang": "en",
+  "categories": ["education", "kids"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "ABC Alphabet",
+      "short_name": "ABCs",
+      "url": "./index.html?view=abc"
+    },
+    {
+      "name": "Numbers 1-20",
+      "short_name": "Numbers",
+      "url": "./index.html?view=numbers"
+    },
+    {
+      "name": "Quiz Time",
+      "short_name": "Quiz",
+      "url": "./index.html?view=quiz"
+    },
+    {
+      "name": "Doodle Pad",
+      "short_name": "Doodle",
+      "url": "./index.html?view=draw"
+    }
+  ]
+}
